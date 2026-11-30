@@ -234,6 +234,18 @@ export default defineDevCollectiveToolList({
           changelog: "Update to Presence 0.17.1. The microphone menu gains an Audio Output section for choosing which speaker or headset plays the call, the shared voice and the join and leave chimes. On Moss builds that report whether system-audio capture is available, the Include audio from… entry no longer appears where it cannot work.",
           releasedAt: 1793032250000,
         },
+        {
+          version: "0.17.2",
+          url: "https://github.com/lightningrodlabs/presence/releases/download/v0.17.2/presence.webhapp",
+          hashes: {
+            happSha256:
+              "c743e150f26cd432cf8fcda57444a0f87a1d7c7bfc289b87f2869055fcfbd6c7",
+            webhappSha256: "b8c335abee52dabc310035d8a50d9a2be2a13f7968560e65b08302110d2530c2",
+            uiSha256: "1a009ccceb49779f97f4f1d0d700307af9e2b1b52ca7a75f39f193cf9557c949",
+          },
+          changelog: "Update to Presence 0.17.2. Calls over signals are steadier: voice frames that arrive out of order are put back in order, video adapts its frame rate and size to the link, and video stops before voice when the link degrades. Fixes a WebRTC reconnect loop that could drop a healthy call, and reconnects after a network change settle faster. Each tile gains a connection panel, and exported logs can cover up to 3 hours. Best with Moss 0.16.0-rc.7 or later. Rooms that mix 0.17.1 and 0.17.2 work, but 0.17.1 listeners lose some voice quality over signals, so groups should update together.",
+          releasedAt: 1796065676000,
+        },
       ],
     },
     {
