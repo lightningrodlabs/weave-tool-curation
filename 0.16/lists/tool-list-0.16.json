@@ -348,6 +348,17 @@
                     },
                     "changelog": "Ark on Holochain 0.7.1, for Moss 0.16.0-rc.1 and later. New network: 0.2.x agents cannot see documents from 0.1.x, so groups should upgrade together. Use Export on the 0.1.x install and Import on 0.2.x to carry documents across.",
                     "releasedAt": 1792244434000
+                },
+                {
+                    "version": "0.2.1",
+                    "url": "https://github.com/lightningrodlabs/ark/releases/download/v0.2.1/ark.webhapp",
+                    "hashes": {
+                        "happSha256": "6884dd985f23bbf18f33ea71f7ab5f97ff19d939cc939ca7c6500c6ebedfb563",
+                        "webhappSha256": "fddaf99d1f728ecdebbcdb0db3ced9aa3af817f902ce5d701c5f1878e23a69ee",
+                        "uiSha256": "5819299ba41174b173001482dabc5610bfd43e0ea1e6ce2a161880c19d536043"
+                    },
+                    "changelog": "Import and tags release. Same happ as 0.2.0 — same DNA, same network.\n\n- Import a HackMD export: tags and other front matter are kept, dates come from the file time, and a flat export can be filed into one folder.\n- Empty \"Untitled\" notes are ignored by default on import.\n- Search by tag: a tag picker in Filters, and clickable tags on each document.",
+                    "releasedAt": 1796397295000
                 }
             ]
         },
