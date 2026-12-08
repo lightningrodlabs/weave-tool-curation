@@ -952,29 +952,6 @@ export default defineDevCollectiveToolList({
     },
     {
       id: "vines",
-      versionBranch: "1.30.x",
-      title: "Vines",
-      subtitle: "Group conversations and DMs",
-      description: "## Overview\n\nVines is a flexible, channel-based chat and direct-messaging tool for groups. It offers a familiar Discord/Slack-style conversation experience reimagined for peer-to-peer use, with rich asset-aware messaging.\n\n## Features\n\n- Group channels and direct messages\n- Threaded replies and emoji reactions\n- File uploads and Weave Asset attachments\n- Discord import for migrating existing conversations\n- Channel moderation and deletion by moderators\n- Multi-language localizations (de, es, it, ja, nl, pt, tr)\n- Peer online status and message delivery indicators\n- Network health panel and import/export summaries",
-      icon: "https://github.com/lightningrodlabs/vines/releases/download/we-applet-rc/icon.png",
-      tags: ["chat"],
-      versions: [
-        {
-          version: "1.30.0",
-          url: "https://github.com/lightningrodlabs/vines/releases/download/v1.30.0/vines-we_applet.webhapp",
-          hashes: {
-            happSha256:
-              "2a88e1302ab17e8b40db38b7b004e8ce6791de1db7ec165854e9774acf365a7b",
-            webhappSha256: "e444190260841f269575bd67503605894c44b9d3fb3bd4779c191875621fddd4",
-            uiSha256: "2a2492182ef4afb7fe668f8aa6802565f9b46ac14413a72e5ae5cdbbc6091960",
-          },
-          changelog: "Vines on Holochain 0.7.1, for Moss 0.16.0-rc.1 and later. New network: 1.30.x agents cannot see threads from 1.29.x or earlier, so groups should upgrade together. Use Export on the 1.29.x install and Import on 1.30.x to carry content across.",
-          releasedAt: 1792245091000,
-        },
-      ],
-    },
-    {
-      id: "vines",
       versionBranch: "1.31.x",
       title: "Vines",
       subtitle: "Group conversations and DMs",
@@ -1005,6 +982,29 @@ export default defineDevCollectiveToolList({
           },
           changelog: "Same network as 1.31.0, so it upgrades in place. The Stewarded switch is replaced by a choice of who shapes the structure: everyone, the group's stewards, the installer, or either of those two plus members you pick. Channels can now be renamed from their menu; in a stewarded instance only an author who is also a steward can rename.",
           releasedAt: 1793737842000,
+        },
+      ],
+    },
+    {
+      id: "vines",
+      versionBranch: "1.32.x",
+      title: "Vines",
+      subtitle: "Group conversations and DMs",
+      description: "## Overview\n\nVines is a flexible, channel-based chat and direct-messaging tool for groups. It offers a familiar Discord/Slack-style conversation experience reimagined for peer-to-peer use, with rich asset-aware messaging.\n\n## Features\n\n- Group channels and direct messages\n- Threaded replies and emoji reactions\n- File uploads and Weave Asset attachments, in channels and DMs\n- Voice messages and editable messages in DMs\n- Stewarded instances, where only stewards shape categories and channels\n- Channels dragged between categories and reordered\n- Discord import for migrating existing conversations\n- Channel moderation and deletion by moderators\n- Multi-language localizations (de, es, fr, it, ja, nl, pt, tr)\n- Peer online status and message delivery indicators\n- Network health panel and import/export summaries",
+      icon: "https://github.com/lightningrodlabs/vines/releases/download/v1.31.0/icon.png",
+      tags: ["chat"],
+      versions: [
+        {
+          version: "1.32.0",
+          url: "https://github.com/lightningrodlabs/vines/releases/download/v1.32.0/vines-we_applet.webhapp",
+          hashes: {
+            happSha256:
+              "107dd61922bab75485c5b0d50e9265225da6305f1ccb0d7ed768e4b894a6430b",
+            webhappSha256: "WEB107dd61922bab75485c5b0d50e9265225da6305f1ccb0d7ed768e4b894a6430b",
+            uiSha256: "217faafb0c437ece17cd0541ff05e9182c7b338fee7430fb668d7fe2313a1818",
+          },
+          changelog: "New network on Holochain 0.7.1: 1.32.x agents cannot see threads from 1.31.x or earlier, so groups should upgrade together. Use Export on the 1.31.x install and Import on 1.32.x to carry content across. This release includes everything from the 1.31 line:\n\n- @all mentions reach everyone in the group, including peers who were offline when the message was sent.\n- Notifications default to All messages.\n- The profile's language picker lists languages by name instead of country flags. Vines follows Moss's language until you choose one, and switches language without a reload.\n- Vines no longer takes the typing cursor from a Moss dialog.\n- Quick reactions from a message's hover bar, and a message shows a new reaction at once.\n- Stewarded instances. When you add Vines to a group in Moss 0.16.0-rc.4 or later, you choose who shapes the structure: everyone, the group's stewards, the installer, or either of those two plus members you pick.\n- Channels can be renamed from their menu; in a stewarded instance only an author who is also a steward can rename.\n- Files, voice messages, Weave Asset links and editing in DMs. DM files are stored privately and delivered to the other person.\n- Moving a channel to another category by dragging it.\n- A new look: a soft-paper theme, a new logo, collapsible sidebar sections that keep unread channels in view, and resizable panels.",
+          releasedAt: 1796744150000,
         },
       ],
     },
