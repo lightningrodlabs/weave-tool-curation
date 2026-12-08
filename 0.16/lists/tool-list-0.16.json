@@ -417,7 +417,7 @@
             "versionBranch": "0.9.x",
             "title": "Notebooks",
             "subtitle": "Collaborative MarkDown editor",
-            "description": "## Overview\n\nNotebooks is a real-time collaborative Markdown editor with built-in versioning. Multiple participants can edit the same document together with live cursors and choose between raw Markdown or a rich text view.\n\n## Features\n\n- Real-time multi-user editing with live participant cursors\n- Markdown and rich text (ProseMirror) editing modes\n- Tags on notes, and a tag filter on the list\n- Comments on any span of text, with replies, resolution, @-mentions and assignment\n- Moss notifications when you are mentioned or assigned\n- Search across all notes, and within a note, jumping to each hit\n- A note list that stays fast with thousands of notes\n- Import of Markdown files, from a zip, a folder or single files (a HackMD export, for example)\n- Export and import of all notes, with their tags and comments\n- Rich text image support\n- Adjustable Markdown editor width\n- Undo/redo and tab key support in rich text\n- Participant online/offline indicators\n- Built-in version control of documents",
+            "description": "## Overview\n\nNotebooks is a real-time collaborative Markdown editor with built-in versioning. Multiple participants can edit the same document together with live cursors and choose between raw Markdown or a rich text view.\n\n## Features\n\n- Real-time multi-user editing with live participant cursors\n- Markdown and rich text (ProseMirror) editing modes\n- Tags on notes, and a tag filter on the list\n- Comments on any span of text, with replies, resolution, @-mentions and assignment\n- Suggesting mode: edits become suggestions that anyone can accept or reject\n- Moss notifications when you are mentioned or assigned\n- Search across all notes, and within a note, jumping to each hit\n- A note list that stays fast with thousands of notes\n- Import of Markdown files, from a zip, a folder or single files (a HackMD export, for example)\n- Export and import of all notes, with their tags and comments\n- Rich text image support\n- Adjustable Markdown editor width\n- Undo/redo and tab key support in rich text\n- Participant online/offline indicators\n- Built-in version control of documents",
             "icon": "https://github.com/lightningrodlabs/notebooks/releases/download/v0.6.0/notebooks_logo.png",
             "tags": [
                 "markdown",
@@ -434,6 +434,17 @@
                     },
                     "changelog": "Notebooks for thousands of notes, with tags and Markdown import. New network: 0.9.x agents cannot see notes from 0.8.x or earlier, so groups should upgrade together. To carry notes across, restore any archived notes you want to keep, then use Settings → Export in 0.8.x and Settings → Import in 0.9.x.\n\n- Scale: the list, search and notifications read a local index of the notes, so a group with thousands of notes opens quickly and searches all of them.\n- Tags: add tags to a note, filter the list by tag, and click a tag to see the notes that carry it. Tags travel with Export/Import.\n- Markdown import: pick a zip, a folder or single .md files. A title and tags in YAML front matter are used, and notes are created oldest first.\n- Settings: choose how a note opens (edit, both or view) and the type for a new note, turn Moss notifications on or off, and rebuild the note index. The list remembers its sort order.\n- A note shows its text at once while it connects, and the Markdown preview no longer misplaces task-list checkboxes.",
                     "releasedAt": 1796650952000
+                },
+                {
+                    "version": "0.9.1",
+                    "url": "https://github.com/lightningrodlabs/notebooks/releases/download/v0.9.1/notebooks.webhapp",
+                    "hashes": {
+                        "happSha256": "e54b938fe0c5778770d6ee1e43b39c5ce20c5e981f12564bcba710f1ac9d9825",
+                        "webhappSha256": "2b3f51ef8cbcb69e4721b4f027ae43f7b2468cc6ec3dad1d3116bb628f0881cb",
+                        "uiSha256": "700115149d4098f54c28fcfd48e8fcf900b30f67469bc4d1a9ee7dc412c9abc2"
+                    },
+                    "changelog": "Suggesting mode, as in Google Docs. Same network as 0.9.0, so it updates in place. People still on 0.9.0 see pending suggestions as ordinary text and each suggestion as an empty comment, so groups should update together.\n\n- Suggesting mode: switch a note from Editing to Suggesting and your edits become suggestions. Added text shows in green and deleted text in red struck through, each with a card in the margin where anyone can accept, reject or reply. It works in both editors; in rich text it covers text changes, not formatting.\n- Another person's selected text now shows in a light version of their color.\n- Undo and redo in the Markdown editor are fixed.\n- Comments made in the Markdown editor now highlight the right text in rich text. Comments made earlier in rich text shift one character to the left.",
+                    "releasedAt": 1796759068000
                 }
             ]
         },
