@@ -1000,7 +1000,7 @@ export default defineDevCollectiveToolList({
           hashes: {
             happSha256:
               "107dd61922bab75485c5b0d50e9265225da6305f1ccb0d7ed768e4b894a6430b",
-            webhappSha256: "WEB107dd61922bab75485c5b0d50e9265225da6305f1ccb0d7ed768e4b894a6430b",
+            webhappSha256: "e2a3743572bb7971a2806e3fd2896f96cf382496e288360bdb2e2a6c495dd212",
             uiSha256: "217faafb0c437ece17cd0541ff05e9182c7b338fee7430fb668d7fe2313a1818",
           },
           changelog: "Updated for Moss 0.16. This release adds:\n\n- @all mentions reach everyone in the group, including peers who were offline when the message was sent.\n- Notifications default to All messages.\n- The profile's language picker lists languages by name instead of country flags. Vines follows Moss's language until you choose one, and switches language without a reload.\n- Vines no longer takes the typing cursor from a Moss dialog.\n- Quick reactions from a message's hover bar, and a message shows a new reaction at once.\n- Stewarded instances. When you add Vines to a group, you choose who shapes the structure: everyone, the group's stewards, the installer, or either of those two plus members you pick.\n- Channels can be renamed from their menu; in a stewarded instance only an author who is also a steward can rename.\n- Files, voice messages, Weave Asset links and editing in DMs. DM files are stored privately and delivered to the other person.\n- Moving a channel to another category by dragging it.\n- A new look: a soft-paper theme, a new logo, collapsible sidebar sections that keep unread channels in view, and resizable panels.",
