@@ -1064,6 +1064,17 @@
                     },
                     "changelog": "Updated for Moss 0.16. This release adds:\n\n- @all mentions reach everyone in the group, including peers who were offline when the message was sent.\n- Notifications default to All messages.\n- The profile's language picker lists languages by name instead of country flags. Vines follows Moss's language until you choose one, and switches language without a reload.\n- Vines no longer takes the typing cursor from a Moss dialog.\n- Quick reactions from a message's hover bar, and a message shows a new reaction at once.\n- Stewarded instances. When you add Vines to a group, you choose who shapes the structure: everyone, the group's stewards, the installer, or either of those two plus members you pick.\n- Channels can be renamed from their menu; in a stewarded instance only an author who is also a steward can rename.\n- Files, voice messages, Weave Asset links and editing in DMs. DM files are stored privately and delivered to the other person.\n- Moving a channel to another category by dragging it.\n- A new look: a soft-paper theme, a new logo, collapsible sidebar sections that keep unread channels in view, and resizable panels.",
                     "releasedAt": 1796744150000
+                },
+                {
+                    "version": "1.32.1",
+                    "url": "https://github.com/lightningrodlabs/vines/releases/download/v1.32.1/vines-we_applet.webhapp",
+                    "hashes": {
+                        "happSha256": "107dd61922bab75485c5b0d50e9265225da6305f1ccb0d7ed768e4b894a6430b",
+                        "webhappSha256": "ba909c3964698b022269a2643cb0b238aa8226954d3d8c9a09c7218074e020f8",
+                        "uiSha256": "0f558849bb04bc53336f8a46b5dfba1b49eb86178940cd2c6536ed2a2937f11f"
+                    },
+                    "changelog": "Same network as 1.32.0, so it upgrades in place. Message times now follow your computer's time zone when your profile has none, as with a profile made in Moss, instead of showing UTC.",
+                    "releasedAt": 1796770159000
                 }
             ]
         },
