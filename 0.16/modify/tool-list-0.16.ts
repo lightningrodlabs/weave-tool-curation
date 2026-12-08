@@ -569,6 +569,18 @@ export default defineDevCollectiveToolList({
           changelog: "KanDo on Holochain 0.7.1, for Moss 0.16.0-rc.1 and later. New network: 0.19.x agents cannot see boards from 0.18.x or earlier, so groups should upgrade together. Use Settings \u2192 Export All Boards / Import Boards to carry boards across.",
           releasedAt: 1792178475000,
         },
+        {
+          version: "0.19.1",
+          url: "https://github.com/holochain-apps/kando/releases/download/v0.19.1/kando.webhapp",
+          hashes: {
+            happSha256:
+              "f35797b1f5e5e3f37bcb90e338af57a52ffec41e3f5e79830f67a3c84b0491d6",
+            webhappSha256: "9a4684d7b4c9c9393d311afc4191a4a09ea5ae68004fd6f6def37ea85bf8a8df",
+            uiSha256: "b1d8d4f5d4330e755e0a6868e650269dd98e9da88c209a4d288e8b83e746bfcd",
+          },
+          changelog: "Assigning someone to a card now notifies them by default. Earlier versions left this notification off unless it was turned on in Settings. Same network as 0.19.0, so this is an in-place upgrade.",
+          releasedAt: 1796769752000,
+        },
       ],
     },
     {
