@@ -1130,6 +1130,17 @@
                     },
                     "changelog": "Same network as 1.32.0, so it upgrades in place. Message times now follow your computer's time zone when your profile has none, as with a profile made in Moss, instead of showing UTC.",
                     "releasedAt": 1796770159000
+                },
+                {
+                    "version": "1.32.2",
+                    "url": "https://github.com/lightningrodlabs/vines/releases/download/v1.32.2/vines-we_applet.webhapp",
+                    "hashes": {
+                        "happSha256": "107dd61922bab75485c5b0d50e9265225da6305f1ccb0d7ed768e4b894a6430b",
+                        "webhappSha256": "fd14c611ac6d29f2879f1854ba5bf4d4e620a2612b316a929151afa73a8319cb",
+                        "uiSha256": "1be5f49b73abff3b601ea9a5e8cfefc63fb1d743c02876a14a9b346adcd53a04"
+                    },
+                    "changelog": "Same network as 1.32.0, so it upgrades in place. Moss search now finds Vines threads by name and messages by their text, and opening a result shows the thread at that message. Chat rows use a smaller avatar in narrow windows.",
+                    "releasedAt": 1796935966000
                 }
             ]
         },
