@@ -396,6 +396,18 @@ export default defineDevCollectiveToolList({
           changelog: "Import and tags release. Same happ as 0.2.0 \u2014 same DNA, same network.\n\n- Import a HackMD export: tags and other front matter are kept, dates come from the file time, and a flat export can be filed into one folder.\n- Empty \"Untitled\" notes are ignored by default on import.\n- Search by tag: a tag picker in Filters, and clickable tags on each document.",
           releasedAt: 1796397295000,
         },
+        {
+          version: "0.2.2",
+          url: "https://github.com/lightningrodlabs/ark/releases/download/v0.2.2/ark.webhapp",
+          hashes: {
+            happSha256:
+              "6884dd985f23bbf18f33ea71f7ab5f97ff19d939cc939ca7c6500c6ebedfb563",
+            webhappSha256: "2f7c80bd72524f0adb65df5bdb8bb44b3940d93f736ec44736f46682a2fb7a26",
+            uiSha256: "a471249e75684fd1b39ef85cd8123abc731f28c12c491d5f7fb5fa38cf682eaf",
+          },
+          changelog: "Moss search release. Same happ as 0.2.0 \u2014 same DNA, same network.\n\n- Moss search finds documents by their text and attachments, and lists every place each document matches.\n- Opening a match shows the document with the search words marked, scrolled to that match.",
+          releasedAt: 1796930364000,
+        },
       ],
     },
     {
