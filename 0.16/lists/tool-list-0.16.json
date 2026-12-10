@@ -224,6 +224,17 @@
                     },
                     "changelog": "Update to Presence 0.17.3. On a WebRTC call, a stall of the room's signal connection no longer shows \"Your connection dropped\"; it shows that room updates are delayed and that audio and video are not affected. Muting the microphone while sharing system audio keeps the share audible to participants on signals, and a microphone that stops working no longer sends silent voice. Signals voice and video now run from the shared signals-media package. Same network as 0.17.2; rooms that mix 0.17.2 and 0.17.3 work.",
                     "releasedAt": 1796246279000
+                },
+                {
+                    "version": "0.17.4",
+                    "url": "https://github.com/lightningrodlabs/presence/releases/download/v0.17.4/presence.webhapp",
+                    "hashes": {
+                        "happSha256": "c743e150f26cd432cf8fcda57444a0f87a1d7c7bfc289b87f2869055fcfbd6c7",
+                        "webhappSha256": "61403d898bbdda48afbcd35b6153b9e85c4eea96273b86c44a6a1d9ba1f12e09",
+                        "uiSha256": "5b129f3bef13e71a1a700ea0a25872b949512419e2b53ed16152a62dd9687234"
+                    },
+                    "changelog": "Update to Presence 0.17.4. You can share a portion of the screen, chosen in the picker before the share starts (in a Moss that has the area picker). Video over signals now has a rate per participant: a participant on a slow link gets fewer frames and no longer lowers the frame rate for the others, and a paused video keeps its last frame. A peer that turns its camera off no longer causes the connection to be rebuilt, and a stalled signal connection no longer closes working WebRTC links. Connection details show the TURN relay per pair. Same network as 0.17.3.",
+                    "releasedAt": 1796931889000
                 }
             ]
         },
