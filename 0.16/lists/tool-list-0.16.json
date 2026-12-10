@@ -573,6 +573,17 @@
                     },
                     "changelog": "Assigning someone to a card now notifies them by default. Earlier versions left this notification off unless it was turned on in Settings. Same network as 0.19.0, so this is an in-place upgrade.",
                     "releasedAt": 1796769752000
+                },
+                {
+                    "version": "0.19.2",
+                    "url": "https://github.com/holochain-apps/kando/releases/download/v0.19.2/kando.webhapp",
+                    "hashes": {
+                        "happSha256": "f35797b1f5e5e3f37bcb90e338af57a52ffec41e3f5e79830f67a3c84b0491d6",
+                        "webhappSha256": "741dc2e1785a381c7203cee00fe90917d52dcc0e792b7fcba049378f90207e69",
+                        "uiSha256": "5a9d1db8271c470a52135af8d3feb73a0ffdb36c4282bb597f73a392d2b4a851"
+                    },
+                    "changelog": "Moss search finds board, card and column names and text in card descriptions, comments and checklists, and shows each match in context. A board open in two windows, for example a Moss tab and an embedded view, stays in sync. Same network as 0.19.0, so this is an in-place upgrade.",
+                    "releasedAt": 1796927954433
                 }
             ]
         },
