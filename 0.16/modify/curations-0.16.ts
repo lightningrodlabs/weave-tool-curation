@@ -1,6 +1,7 @@
 import { defineCurationLists } from "@theweave/moss-types";
+import { themes } from "./themes-0.16.js";
 
-export default defineCurationLists({
+const curations = defineCurationLists({
   curator: {
     name: "Lightningrod Labs",
     description: "The official curation of Tools from Lightningrod Labs",
@@ -148,3 +149,5 @@ export default defineCurationLists({
     },
   },
 });
+
+export default { ...curations, themes };
