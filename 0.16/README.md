@@ -72,15 +72,22 @@ Optional. Use it to say a Tool is experimental, or that its DNA may still change
 Further `## ` sections may follow `## Overview` and `## Features`. Deeper headings (`###`) are
 rejected: the description is a short card, not a manual.
 
-**Changelog** — prose and, where a release really has several independent parts, bullet lists.
-No headings: in the Versions tab the version number is already the heading a changelog sits
-under, so a `## Features` inside one competes with it. Say what changed and what it means for
-someone upgrading, for example:
+**Changelog** — a bullet for each change, after an optional line or two of prose. No headings: in
+the Versions tab the version number is already the heading a changelog sits under, so a
+`## Features` inside one competes with it. For the same reason, do not open with "Update to
+<Tool> <version>".
+
+Do not say that a version uses the same network as the previous one: every version of a
+`versionBranch` does. Do say when a release starts a new network and how to carry data across, and
+when groups should update together because a mix of versions loses something. For example:
 
 ```
 First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.5.x agents cannot see
 boards from any 0.4.x version, so groups should upgrade together. Use the About dialog's Export
 All Boards / Import Boards to carry boards across.
+
+- Undo, deletions and style changes reach everyone on the board.
+- Pencil strokes no longer flood the document.
 ```
 
 ## Dev Curation List
