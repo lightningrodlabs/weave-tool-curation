@@ -40,7 +40,7 @@
                         "webhappSha256": "a8f4b56ec5d44f65fb9026f128510ff51a3bd2d9c1f9d5ba76cde096016b9ba1",
                         "uiSha256": "924a6ad8793ce2418746928c24231e803a15db523c2daab1389c05eb804b7caa"
                     },
-                    "changelog": "Connection reliability release, root-caused from field diagnostics of a session-wide connection thrash on 0.15.0. Fixes a WebRTC reconnect deadlock where two peers reconnecting at the same time could permanently discard each other's offers; reconnects now back off exponentially and a connection that exhausts its retries fails cleanly and gets rebuilt. Audio/video over Holochain signals adapts its send rate to the measured signal round-trip time and batches voice frames (capability-gated), and redundant ICE candidates are deduplicated — much less signal traffic on degraded networks. A total signal outage no longer empties the room: peers are held present for up to 30s, ending chime storms and tile flapping during network blips. Connection and diagnostics timeouts scale with signal round-trip time. Also updates the profiles library and switches zome post-commit handlers to local gets. Same DNA as 0.15.0 — joins existing rooms, and mixed 0.15.0/0.15.1 rooms keep working.",
+                    "changelog": "Connection reliability fixes, based on diagnostics from calls where every connection kept dropping on 0.15.0.\n\n- Two peers that reconnect at the same time no longer discard each other's offers for good. Reconnects back off exponentially, and a connection that runs out of retries fails cleanly and is rebuilt.\n- Audio and video over Holochain signals adapt their send rate to the measured round-trip time, and voice frames are batched. Together with removing duplicate ICE candidates, this means much less signal traffic on poor networks.\n- A total signal outage no longer empties the room. Peers are held present for up to 30 seconds, which ends the bursts of chimes and flapping tiles during network blips.\n- Connection and diagnostics timeouts scale with the signal round-trip time.\n- The profiles library is updated, and zome post-commit handlers use local gets.",
                     "releasedAt": 1786650680747
                 },
                 {
@@ -51,7 +51,7 @@
                         "webhappSha256": "a199ce46934548d2f21ff6f955c5b33df61479a27a85f7c387bce1ca6e6320a9",
                         "uiSha256": "367e183cc1ccbb8a2ac2139b8d4f109cd5018d22d1fefcaf5530024c56568983"
                     },
-                    "changelog": "Packaging correctness release. A dependency-resolution fault made the 0.15.0 and 0.15.1 builds bundle an older WebRTC library, so the reconnection fixes announced in 0.15.1 (the mutual-reconnect deadlock fix, exponential backoff, ICE candidate deduplication, and clean retry-exhaustion failure) were not actually active in the field. 0.15.2 is the first build that really ships them, with a build-time guard so the bundled library version cannot silently diverge again. Also improves exported diagnostics: per-peer signals-video receive stats, and shared diagnostic snapshots carry 5x more history. Profile fix: the nickname now shows when a profile has no avatar image. Same DNA as 0.15.0/0.15.1 — joins existing rooms, and mixed 0.15.x rooms keep working.",
+                    "changelog": "The 0.15.0 and 0.15.1 builds bundled an older WebRTC library by mistake, so the reconnection fixes announced in 0.15.1 were not active.\n\n- This is the first build that really has those fixes: the mutual-reconnect deadlock, exponential backoff, ICE candidate deduplication and clean failure when retries run out. A build-time check keeps the bundled library version from diverging again.\n- Exported diagnostics include per-peer receive statistics for video over signals, and shared snapshots carry 5 times more history.\n- The nickname now shows when a profile has no avatar image.",
                     "releasedAt": 1787677069129
                 },
                 {
@@ -62,7 +62,7 @@
                         "webhappSha256": "8d0d29f0bb69d0c995e73ce22f1307bb027f69c00232e848297de1011c6dc37a",
                         "uiSha256": "02e1bb16113ef3313290ee2f251e1e55d526d9b7a677cdc04faa2600a5bc98bc"
                     },
-                    "changelog": "Video display fix release. After a call switched from signal-carried video to a direct WebRTC connection, a frozen frame of the low-fi filmstrip video could stay painted over the live video, making the peer appear frozen until the pane was rebuilt. Two causes, both fixed: a stop/decode race let a stale filmstrip frame repaint after its clear and never be cleared again, and a CSS paint-order bug drew the filmstrip overlay above the video element, so any held filmstrip frame briefly covered live video even on the normal path. Live WebRTC video now paints above the filmstrip. UI-only change: same DNA as 0.15.0-0.15.2 and the app bundle is byte-identical to 0.15.2's, so this arrives as an in-place update and mixed 0.15.x rooms keep working.",
+                    "changelog": "- Video no longer appears frozen after a call switches from signal-carried video to a direct WebRTC connection. An old frame of the low-bandwidth video could stay painted over the live video until the pane was rebuilt.\n- Live WebRTC video is now always drawn above the low-bandwidth video, which could briefly cover it even in a normal switch.",
                     "releasedAt": 1787766971909
                 },
                 {
@@ -73,7 +73,7 @@
                         "webhappSha256": "a7d34c69915419cd09dea881ac7b229a21d68bb1f5794d4798e662c1ab8a2cbc",
                         "uiSha256": "287a6112bf6ec60fa1fbc449587667c341784accacd48940073027a9c244fa4a"
                     },
-                    "changelog": "Voice fix release. After switching from a direct WebRTC connection back to signal-carried audio, one direction of voice could stay silent for up to a minute (exactly as long as the previous signal-carried stint, worsening with each switch): the sender restarts its voice numbering on every capture stop, and the receiver's duplicate filter silently discarded the restarted stream until its numbers caught up. Voice frames now carry a capture-session marker, so a restarted stream is picked up immediately and stale packets from an old stream are dropped instead of replayed. UI-only change: same DNA and byte-identical app bundle as 0.15.2/0.15.3 — arrives as an in-place update; older 0.15.x peers interoperate (they simply keep the old behavior when sending).",
+                    "changelog": "- Voice no longer stays silent in one direction, for up to a minute, after a switch from a direct WebRTC connection back to signal-carried audio. A restarted voice stream is picked up immediately, and stale packets from an old stream are dropped instead of replayed.\n\nPeers on an older 0.15.x version keep the old behavior when they send.",
                     "releasedAt": 1787775984535
                 },
                 {
@@ -84,7 +84,7 @@
                         "webhappSha256": "7674a30c8cee209ae2c5db339da9755ec4beb9ba6054a3f6fff52f4af54cbc01",
                         "uiSha256": "083fea1bfeb7e108c616e9477b7db3177f28634d68180e00c441ca1d62b051fc"
                     },
-                    "changelog": "Recovery and visibility release. A microphone or camera that died outside the app — OS revoke, unplug, another app taking the device — used to stay dead until you left and rejoined the room; capture state is now reconciled against what you asked for on every presence tick and the device is re-opened automatically. Video no longer fails to start with a peer whose capabilities were still in flight when you joined. And whatever the app cannot deliver is now shown instead of failing silently: mic/camera buttons badge an unavailable device and say whether it is still retrying, peer tiles say what connection is being established, and a room banner appears while the Holochain signal carrier is down.",
+                    "changelog": "- A microphone or camera that stops working outside the app (permission revoked, unplugged, taken by another app) is re-opened automatically. Before, it stayed dead until you left and rejoined the room.\n- Video no longer fails to start with a peer whose capabilities were still in flight when you joined.\n- Problems are now shown instead of failing silently: the microphone and camera buttons mark an unavailable device and say whether Presence is still retrying, peer tiles say what connection is being established, and a room banner appears while the Holochain signal carrier is down.",
                     "releasedAt": 1788355222979
                 },
                 {
@@ -95,7 +95,7 @@
                         "webhappSha256": "22cbef8c3e0e5b6d70cd20d99c72a9bb50ec98516e704242577ec2249129ceb2",
                         "uiSha256": "4d3764bf471423a1c5113b46adc35def0e2f80870ef0359358c094b413844a1f"
                     },
-                    "changelog": "Maintenance release. No user-visible changes: this ships a large internal restructuring of the connection and presence code — one per-peer state record in place of eighteen parallel maps, and the media, presence, screen-share, diagnostics and device concerns each moved into their own module — which makes future connection fixes safer to make and easier to review. Same DNA and byte-identical app bundle as 0.15.0-0.15.5 — arrives as an in-place update, joins existing rooms, and interoperates with every 0.15.x peer in both directions.",
+                    "changelog": "Maintenance release with no user-visible changes. The connection and presence code is restructured, which makes future connection fixes safer to make and easier to review.",
                     "releasedAt": 1788553508356
                 }
             ]
@@ -131,7 +131,7 @@
                         "webhappSha256": "63e8851c406b900809c844458e3ff6f71bf16f1ebd2bd89c716089c8e657d58c",
                         "uiSha256": "5b5f8aeb0f0b60540e112f38402a47599f368554d913b75f31898d73c5373414"
                     },
-                    "changelog": "Update to Presence 0.16.0, for Moss 0.16. Same rooms and same network as 0.16.0.\n\nWhat is new:\n\n- A person's tile says what you can hear and see. It no longer says \"establishing connection\" or \"reconnecting\" while you can hear them. It shows \"no audio — reconnecting…\" when you have not heard them for a few seconds, and \"can't connect — try Reconnect\" after 30 seconds.\n- A tile shows \"connecting video…\" while video is starting, and \"video paused — slow connection\" when someone's camera is on but their connection is too slow to send video. Your camera button shows the same notice when your connection is too slow to send yours.\n- In circle view, tiles no longer turn into ovals for a moment while a connection starts or recovers.\n- The sound level bar no longer stays stuck at the last level when someone turns their microphone off; it is hidden while their microphone is off.\n\nDuring the update: someone still on 0.16.0 sees a 0.16.1 person's tile as black video, instead of their picture, while that person's camera is off. This goes away when both are on 0.16.1.",
+                    "changelog": "- A person's tile says what you can hear and see. It no longer says \"establishing connection\" or \"reconnecting\" while you can hear them. It shows \"no audio — reconnecting…\" when you have not heard them for a few seconds, and \"can't connect — try Reconnect\" after 30 seconds.\n- A tile shows \"connecting video…\" while video is starting, and \"video paused — slow connection\" when someone's camera is on but their connection is too slow to send video. Your camera button shows the same notice when your connection is too slow to send yours.\n- In circle view, tiles no longer turn into ovals for a moment while a connection starts or recovers.\n- The sound level bar no longer stays stuck at the last level when someone turns their microphone off; it is hidden while their microphone is off.\n\nDuring the update: someone still on 0.16.0 sees a 0.16.1 person's tile as black video, instead of their picture, while that person's camera is off. This goes away when both are on 0.16.1.",
                     "releasedAt": 1790948998000
                 },
                 {
@@ -142,7 +142,7 @@
                         "webhappSha256": "3218a1ca44dbb369799322ded3d7bff3b8c98059901ae9b6345a985db44ae3bc",
                         "uiSha256": "b7615d8394cb64e06f40b3f092fd9a7da9e3ef2ab90339579cf133d95076255d"
                     },
-                    "changelog": "Update to Presence 0.16.1. Same rooms and same network as 0.16.0 and 0.16.1.\n\nWhat is new:\n\n- Slow connections are given time to finish. When a video connection takes a long time to set up, for example over a long distance or a congested network, Presence no longer gives up on it while it is still making progress and starts over. Audio and the low-bandwidth video keep working the whole time. A connection that is truly stuck is still restarted on the same schedule as before.\n- Exported logs record how long each connection attempt took and how it ended, so slow or failed connections can be diagnosed.\n\nA connection that keeps retrying without ever succeeding now waits until the connection layer gives up (up to several minutes on a very slow link) before Presence starts a fresh attempt; audio and low-bandwidth video continue meanwhile.",
+                    "changelog": "- Slow connections are given time to finish. When a video connection takes a long time to set up, for example over a long distance or a congested network, Presence no longer gives up on it while it is still making progress and starts over. Audio and the low-bandwidth video keep working the whole time. A connection that is truly stuck is still restarted on the same schedule as before.\n- Exported logs record how long each connection attempt took and how it ended, so slow or failed connections can be diagnosed.\n\nA connection that keeps retrying without ever succeeding now waits until the connection layer gives up (up to several minutes on a very slow link) before Presence starts a fresh attempt; audio and low-bandwidth video continue meanwhile.",
                     "releasedAt": 1790955080000
                 },
                 {
@@ -153,7 +153,7 @@
                         "webhappSha256": "3f134a55a0ec11dd164f6078a76b25324b660aa3d69daadbc9dd23b265804644",
                         "uiSha256": "a1065cdf0b5d750c7a0f75b8a47f97b551793468c076be598d15e5633fa79cb2"
                     },
-                    "changelog": "Update to Presence 0.16.2. Same rooms and same network as every earlier 0.16 version.\n\nWhat is new, all in the window that lists a room's saved transcripts:\n\n- It opens centered in the window. Opened from the home page, it could appear partly off screen.\n- Transcript text is left-aligned. It was centered when opened from the home page.\n- Escape works: while reading a transcript it goes back to the list, like the Back button, and from the list it closes the window.",
+                    "changelog": "Changes in the window that lists a room's saved transcripts:\n\n- It opens centered in the window. Opened from the home page, it could appear partly off screen.\n- Transcript text is left-aligned. It was centered when opened from the home page.\n- Escape works: while reading a transcript it goes back to the list, like the Back button, and from the list it closes the window.",
                     "releasedAt": 1791294878000
                 },
                 {
@@ -164,7 +164,7 @@
                         "webhappSha256": "898c157f04856aa855eb9068ef5b08d2402bd2cc263a93a7b23eb2ef662b57aa",
                         "uiSha256": "c0e1e998480bb5c860380c3dfc7cca3c7a5cd986ed7742a9d1f251e47eb9dd11"
                     },
-                    "changelog": "Update to Presence 0.16.3. Same rooms and same network as every earlier 0.16 version.\n\nWhat is new:\n\n- Draw on a shared screen or a shared asset. Every share tile has a tool strip at its bottom-left: a pen, eight colors, undo my last stroke, clear mine, and, on your own share, clear all. Anyone in the room can draw, and everyone sees every drawing in the author's color. Someone who joins later sees the drawings that exist. Drawings stay until their author removes them, the sharer clears them, or the share stops.\n- On a screen share, a stroke is placed relative to the video image, so people whose tiles letterbox the share differently see the mark on the same spot. On a shared asset, it is placed relative to the tile.\n\nPeople on 0.16.0 to 0.16.3 see no drawings, and a share from one of those versions cannot be cleared by its owner. Everything else keeps working together as before.",
+                    "changelog": "- Draw on a shared screen or a shared asset. Every share tile has a tool strip at its bottom-left: a pen, eight colors, undo my last stroke, clear mine, and, on your own share, clear all. Anyone in the room can draw, and everyone sees every drawing in the author's color. Someone who joins later sees the drawings that exist. Drawings stay until their author removes them, the sharer clears them, or the share stops.\n- On a screen share, a stroke is placed relative to the video image, so people whose tiles letterbox the share differently see the mark on the same spot. On a shared asset, it is placed relative to the tile.\n\nPeople on 0.16.0 to 0.16.3 see no drawings, and a share from one of those versions cannot be cleared by its owner. Everything else keeps working together as before.",
                     "releasedAt": 1791580197000
                 }
             ]
@@ -200,7 +200,7 @@
                         "webhappSha256": "e52c9753ab98c95b4950ee22c1d6b89c29bf4e74fe244742ed543cd67b4f02ed",
                         "uiSha256": "6f1850b7be45c0a6f8e3c335e9df34e07bb8eef45c5cbffad01a84de92aa8423"
                     },
-                    "changelog": "Update to Presence 0.17.1. The microphone menu gains an Audio Output section for choosing which speaker or headset plays the call, the shared voice and the join and leave chimes. On Moss builds that report whether system-audio capture is available, the Include audio from… entry no longer appears where it cannot work.",
+                    "changelog": "- The microphone menu has an Audio Output section, where you choose which speaker or headset plays the call, the shared voice and the join and leave chimes.\n- On Moss builds that report whether system-audio capture is available, the \"Include audio from…\" entry no longer appears where it cannot work.",
                     "releasedAt": 1793032250000
                 },
                 {
@@ -211,7 +211,7 @@
                         "webhappSha256": "b8c335abee52dabc310035d8a50d9a2be2a13f7968560e65b08302110d2530c2",
                         "uiSha256": "1a009ccceb49779f97f4f1d0d700307af9e2b1b52ca7a75f39f193cf9557c949"
                     },
-                    "changelog": "Update to Presence 0.17.2. Calls over signals are steadier: voice frames that arrive out of order are put back in order, video adapts its frame rate and size to the link, and video stops before voice when the link degrades. Fixes a WebRTC reconnect loop that could drop a healthy call, and reconnects after a network change settle faster. Each tile gains a connection panel, and exported logs can cover up to 3 hours. Best with Moss 0.16.0-rc.7 or later. Rooms that mix 0.17.1 and 0.17.2 work, but 0.17.1 listeners lose some voice quality over signals, so groups should update together.",
+                    "changelog": "- Calls over signals are steadier: voice frames that arrive out of order are put back in order, video adapts its frame rate and size to the link, and video stops before voice when the link degrades.\n- Fixes a WebRTC reconnect loop that could drop a healthy call.\n- Reconnects after a network change settle faster.\n- Each tile has a connection panel.\n- Exported logs can cover up to 3 hours.\n\nBest with Moss 0.16.0-rc.7 or later. Rooms that mix 0.17.1 and 0.17.2 work, but 0.17.1 listeners lose some voice quality over signals, so groups should update together.",
                     "releasedAt": 1796065676000
                 },
                 {
@@ -222,7 +222,7 @@
                         "webhappSha256": "4cfda8cf58f989115af87f45e0f36f5957f9bdd042143c2841e89176c16b5bf7",
                         "uiSha256": "c5c431384952b78d3a89106d417ab356de47d4e39bba33edfe8687432d786b63"
                     },
-                    "changelog": "Update to Presence 0.17.3. On a WebRTC call, a stall of the room's signal connection no longer shows \"Your connection dropped\"; it shows that room updates are delayed and that audio and video are not affected. Muting the microphone while sharing system audio keeps the share audible to participants on signals, and a microphone that stops working no longer sends silent voice. Signals voice and video now run from the shared signals-media package. Same network as 0.17.2; rooms that mix 0.17.2 and 0.17.3 work.",
+                    "changelog": "- On a WebRTC call, a stall of the room's signal connection no longer shows \"Your connection dropped\". It shows that room updates are delayed and that audio and video are not affected.\n- Muting the microphone while sharing system audio keeps the share audible to participants on signals.\n- A microphone that stops working no longer sends silent voice.\n- Voice and video over signals now run from the shared signals-media package.",
                     "releasedAt": 1796246279000
                 },
                 {
@@ -233,7 +233,7 @@
                         "webhappSha256": "61403d898bbdda48afbcd35b6153b9e85c4eea96273b86c44a6a1d9ba1f12e09",
                         "uiSha256": "5b129f3bef13e71a1a700ea0a25872b949512419e2b53ed16152a62dd9687234"
                     },
-                    "changelog": "Update to Presence 0.17.4. You can share a portion of the screen, chosen in the picker before the share starts (in a Moss that has the area picker). Video over signals now has a rate per participant: a participant on a slow link gets fewer frames and no longer lowers the frame rate for the others, and a paused video keeps its last frame. A peer that turns its camera off no longer causes the connection to be rebuilt, and a stalled signal connection no longer closes working WebRTC links. Connection details show the TURN relay per pair. Same network as 0.17.3.",
+                    "changelog": "- You can share a portion of the screen, chosen in the picker before the share starts (in a Moss that has the area picker).\n- Video over signals has a rate per participant: a participant on a slow link gets fewer frames and no longer lowers the frame rate for the others.\n- A paused video keeps its last frame.\n- A peer that turns its camera off no longer causes the connection to be rebuilt.\n- A stalled signal connection no longer closes working WebRTC links.\n- Connection details show the TURN relay per pair.",
                     "releasedAt": 1796931889000
                 },
                 {
@@ -244,7 +244,7 @@
                         "webhappSha256": "7a5c05669b475caa4ca3fe82ce4fa105c1ed6f7291c17320a41b056b9d266050",
                         "uiSha256": "db1ace3e6391ddd8b95789fdf25eff40fbb653dc8846c09c3270611e03642cae"
                     },
-                    "changelog": "Update to Presence 0.17.5. You can search your transcripts: the transcripts dialog has a search field, and transcripts appear in the Moss search bar with the date of each match (they cover the transcripts recorded on this device). Share tiles have a header strip, and you can hide a share on your own screen. You can mute a participant for yourself. Tiles, the toolbar and the panel button fit narrow and tall windows better. A double click on a tile no longer leaves it large and unclickable. In a room with members who are not in the call, updates no longer wait for members who cannot be reached. Same network as 0.17.4.",
+                    "changelog": "- You can search your transcripts. The transcripts dialog has a search field, and transcripts appear in the Moss search bar with the date of each match. Search covers the transcripts recorded on this device.\n- Share tiles have a header strip, and you can hide a share on your own screen.\n- You can mute a participant for yourself.\n- Tiles, the toolbar and the panel button fit narrow and tall windows better.\n- A double click on a tile no longer leaves it large and unclickable.\n- In a room with members who are not in the call, updates no longer wait for members who cannot be reached.",
                     "releasedAt": 1797266560000
                 }
             ]
@@ -330,7 +330,7 @@
                         "webhappSha256": "a23424488d9e3be7c7ab35d98a81defaff6acbc3bb52121a4348258879b141e7",
                         "uiSha256": "f177f121bf936b191ed690eb031fab72ab4fc49fc0892c91b4af0017d678e3d6"
                     },
-                    "changelog": "UI-only release. Fixes an import that failed on large archives in live Moss: picking a folder read every markdown file at once, which the packaged applet environment refuses at scale, and the failure was swallowed so the panel simply sat there. Reads are now bounded and retried, a failure names the file, and a long run of failures stops early instead of grinding. You can also now pick individual files rather than only a whole folder. Same happ as 0.1.0 — same DNA, same network, so 0.1.0 and 0.1.1 peers stay together.",
+                    "changelog": "- Importing a large archive works. Picking a folder read every markdown file at once, which failed without a message. Reads are now limited and retried, a failure names the file, and a long run of failures stops the import early.\n- You can pick individual files as well as a whole folder.",
                     "releasedAt": 1787255794000
                 },
                 {
@@ -341,7 +341,7 @@
                         "webhappSha256": "db7d341bb5258cb1a1ffbf681c71934637ced1eb7a4bdb40ab1408f6164e866b",
                         "uiSha256": "204d7c50b5ca645f012d92600be5191c25070ea0357c6b23bb801e5b222f9f7a"
                     },
-                    "changelog": "Search release. Results that matched only approximately are no longer returned unexplained: a query is answered exactly by default, and near matches appear only when nothing matched exactly — labelled, and with the word that actually matched highlighted in both the result and the document. A new Near matches setting offers Only when nothing matches (default), Always — which surfaces misspellings in the archive itself, kept separate and ordered after the exact hits — and Never. Search results now continue past the first fifty. The Filters control is a real toggle that shows when a filter is active. Same happ as 0.1.0 and 0.1.1 — same DNA, same network.",
+                    "changelog": "- Search returns exact matches by default. Near matches appear only when nothing matched exactly. They are labelled, and the word that matched is highlighted in both the result and the document.\n- A new Near matches setting offers \"Only when nothing matches\" (default), \"Always\" and \"Never\". \"Always\" also finds misspellings in the archive, listed after the exact matches.\n- Search results continue past the first fifty.\n- The Filters control is a toggle that shows when a filter is active.",
                     "releasedAt": 1787266339000
                 }
             ]
@@ -379,7 +379,7 @@
                         "webhappSha256": "fddaf99d1f728ecdebbcdb0db3ced9aa3af817f902ce5d701c5f1878e23a69ee",
                         "uiSha256": "5819299ba41174b173001482dabc5610bfd43e0ea1e6ce2a161880c19d536043"
                     },
-                    "changelog": "Import and tags release. Same happ as 0.2.0 — same DNA, same network.\n\n- Import a HackMD export: tags and other front matter are kept, dates come from the file time, and a flat export can be filed into one folder.\n- Empty \"Untitled\" notes are ignored by default on import.\n- Search by tag: a tag picker in Filters, and clickable tags on each document.",
+                    "changelog": "- Import a HackMD export: tags and other front matter are kept, dates come from the file time, and a flat export can be filed into one folder.\n- Empty \"Untitled\" notes are ignored by default on import.\n- Search by tag: a tag picker in Filters, and clickable tags on each document.",
                     "releasedAt": 1796397295000
                 },
                 {
@@ -390,7 +390,7 @@
                         "webhappSha256": "2f7c80bd72524f0adb65df5bdb8bb44b3940d93f736ec44736f46682a2fb7a26",
                         "uiSha256": "a471249e75684fd1b39ef85cd8123abc731f28c12c491d5f7fb5fa38cf682eaf"
                     },
-                    "changelog": "Moss search release. Same happ as 0.2.0 — same DNA, same network.\n\n- Moss search finds documents by their text and attachments, and lists every place each document matches.\n- Opening a match shows the document with the search words marked, scrolled to that match.",
+                    "changelog": "- Moss search finds documents by their text and attachments, and lists every place each document matches.\n- Opening a match shows the document with the search words marked, scrolled to that match.",
                     "releasedAt": 1796930364000
                 }
             ]
@@ -476,7 +476,7 @@
                         "webhappSha256": "2b3f51ef8cbcb69e4721b4f027ae43f7b2468cc6ec3dad1d3116bb628f0881cb",
                         "uiSha256": "700115149d4098f54c28fcfd48e8fcf900b30f67469bc4d1a9ee7dc412c9abc2"
                     },
-                    "changelog": "Suggesting mode, as in Google Docs. Same network as 0.9.0, so it updates in place. People still on 0.9.0 see pending suggestions as ordinary text and each suggestion as an empty comment, so groups should update together.\n\n- Suggesting mode: switch a note from Editing to Suggesting and your edits become suggestions. Added text shows in green and deleted text in red struck through, each with a card in the margin where anyone can accept, reject or reply. It works in both editors; in rich text it covers text changes, not formatting.\n- Another person's selected text now shows in a light version of their color.\n- Undo and redo in the Markdown editor are fixed.\n- Comments made in the Markdown editor now highlight the right text in rich text. Comments made earlier in rich text shift one character to the left.",
+                    "changelog": "Suggesting mode, as in Google Docs. People still on 0.9.0 see pending suggestions as ordinary text and each suggestion as an empty comment, so groups should update together.\n\n- Suggesting mode: switch a note from Editing to Suggesting and your edits become suggestions. Added text shows in green and deleted text in red struck through, each with a card in the margin where anyone can accept, reject or reply. It works in both editors; in rich text it covers text changes, not formatting.\n- Another person's selected text now shows in a light version of their color.\n- Undo and redo in the Markdown editor are fixed.\n- Comments made in the Markdown editor now highlight the right text in rich text. Comments made earlier in rich text shift one character to the left.",
                     "releasedAt": 1796759068000
                 },
                 {
@@ -487,7 +487,7 @@
                         "webhappSha256": "12d15a5970fa143167388f1227f17ba1e2c5e2ceaba807b79fe51c0ff72af2fc",
                         "uiSha256": "ddfd50b78695aea96d334c83f6810cf3028c8ab4ac0c6e9fb4a8b7418f1791b0"
                     },
-                    "changelog": "Moss search finds the text of notes. Same network as 0.9.1, so it updates in place.\n\n- Moss search: a result shows the note and the lines where the text matched. Opening a match opens the note with that match selected. This needs a Moss with the new search (Weave API 0.7.0-rc.6); an earlier Moss also finds notes by their text but shows only the note's name.\n- Updated to the latest Weave API and syn.",
+                    "changelog": "Moss search finds the text of notes.\n\n- Moss search: a result shows the note and the lines where the text matched. Opening a match opens the note with that match selected. This needs a Moss with the new search (Weave API 0.7.0-rc.6); an earlier Moss also finds notes by their text but shows only the note's name.\n- Updated to the latest Weave API and syn.",
                     "releasedAt": 1796916487256
                 },
                 {
@@ -498,7 +498,7 @@
                         "webhappSha256": "1d12abb20fdcc7c0d39cc4c8015791731f85d64b8d1da67328b762628f2ddc11",
                         "uiSha256": "7e53a28c26a95415f2d06ab7558965c886eb3f041818ada9528d43b34bca96b7"
                     },
-                    "changelog": "Moss search can sort notes by time. Same network as 0.9.2, so it updates in place.\n\n- Moss search: each result now says when the note last changed, so Moss can list it by time among the results of other Tools. This needs a Moss with Weave API 0.7.0-rc.7 or later.\n- Results from Notebooks are in order of time, with the most recently changed note first. Before, notes with a match in the title came first.\n- Updated to the latest Weave API.",
+                    "changelog": "Moss search can sort notes by time.\n\n- Moss search: each result now says when the note last changed, so Moss can list it by time among the results of other Tools. This needs a Moss with Weave API 0.7.0-rc.7 or later.\n- Results from Notebooks are in order of time, with the most recently changed note first. Before, notes with a match in the title came first.\n- Updated to the latest Weave API.",
                     "releasedAt": 1797265880000
                 }
             ]
@@ -615,7 +615,7 @@
                         "webhappSha256": "9a4684d7b4c9c9393d311afc4191a4a09ea5ae68004fd6f6def37ea85bf8a8df",
                         "uiSha256": "b1d8d4f5d4330e755e0a6868e650269dd98e9da88c209a4d288e8b83e746bfcd"
                     },
-                    "changelog": "Assigning someone to a card now notifies them by default. Earlier versions left this notification off unless it was turned on in Settings. Same network as 0.19.0, so this is an in-place upgrade.",
+                    "changelog": "- Assigning someone to a card now notifies them by default. Earlier versions left this notification off unless it was turned on in Settings.",
                     "releasedAt": 1796769752000
                 },
                 {
@@ -626,7 +626,7 @@
                         "webhappSha256": "741dc2e1785a381c7203cee00fe90917d52dcc0e792b7fcba049378f90207e69",
                         "uiSha256": "5a9d1db8271c470a52135af8d3feb73a0ffdb36c4282bb597f73a392d2b4a851"
                     },
-                    "changelog": "Moss search finds board, card and column names and text in card descriptions, comments and checklists, and shows each match in context. A board open in two windows, for example a Moss tab and an embedded view, stays in sync. Same network as 0.19.0, so this is an in-place upgrade.",
+                    "changelog": "- Moss search finds board, card and column names and text in card descriptions, comments and checklists, and shows each match in context.\n- A board open in two windows, for example a Moss tab and an embedded view, stays in sync.",
                     "releasedAt": 1796927954433
                 },
                 {
@@ -637,7 +637,7 @@
                         "webhappSha256": "1e2a8e4b78e46568fc8787211cad71d817267fe42a2b00228d6eaae35589eea4",
                         "uiSha256": "500deda37ad48cec5819ec7cbfbd04db6d8e190dcee1e700f8e9e546821f6013"
                     },
-                    "changelog": "KanDo now tells Moss search when each board, card and column last changed, so Moss can list the most recent results first. Same network as 0.19.0, so this is an in-place upgrade.",
+                    "changelog": "- KanDo now tells Moss search when each board, card and column last changed, so Moss can list the most recent results first.",
                     "releasedAt": 1797265943000
                 }
             ]
@@ -664,7 +664,7 @@
                         "webhappSha256": "1dcfd725ffd5637ec0757d6d761a8f540bc718c8eea9893ed1ee79cd3cbdd201",
                         "uiSha256": "cb8f7d2d3ab59c64eb3901db29b3858333c96d0a69419c96e0302336410b0ed7"
                     },
-                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.16.x agents cannot see boards or stickies from any 0.15.x version, so groups should upgrade together. Use the board menu’s Export and the About dialog’s Import to carry boards across. Also fixes Moss search, which threw on every query on the 0.15.x line.",
+                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.16.x agents cannot see boards or stickies from any 0.15.x version, so groups should upgrade together. Use the board menu’s Export and the About dialog’s Import to carry boards across.\n\n- Fixes Moss search, which failed on every query on the 0.15.x line.",
                     "releasedAt": 1788812986000
                 }
             ]
@@ -717,7 +717,7 @@
                         "webhappSha256": "30208d4a392bc5469596ff0748d3234c83c90f23c70446b5f3050a81309e4af2",
                         "uiSha256": "ea9a878a33d8762050d809dae7f479b3137d1ad19b373ee5930bc4d5b41872c2"
                     },
-                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.10.x agents cannot see game spaces from any 0.9.x version, so groups should upgrade together. Use the Export command in a game’s ⋯ menu on the old install and Import at the top right of the Library panel on the new one to carry a game space across. Board-definition validation is also enforced for the first time on this line; it was silently inactive on 0.9.x.",
+                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.10.x agents cannot see game spaces from any 0.9.x version, so groups should upgrade together. Use the Export command in a game’s ⋯ menu on the old install and Import at the top right of the Library panel on the new one to carry a game space across.\n\n- Board-definition validation is enforced for the first time. It was silently inactive on 0.9.x.",
                     "releasedAt": 1788882247000
                 }
             ]
@@ -773,7 +773,7 @@
                         "webhappSha256": "e76a07ecbef4b1cd8765b9b4092597abed71e45af4a24ed2a36d38d265ea857e",
                         "uiSha256": "09324cac30c9c673144e017570fca171287a180e91f45bde80a09c1f2f8ab0c5"
                     },
-                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.3.x agents cannot see coordinations from any 0.2.x version, so groups should upgrade together. Also fixes a startup error that could leave you without a starter availability record, and rebuilds the cross-group view as a read-only merged calendar of your own coordinations across groups.",
+                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.3.x agents cannot see coordinations from any 0.2.x version, so groups should upgrade together.\n\n- Fixes a startup error that could leave you without a starter availability record.\n- The cross-group view is now a read-only merged calendar of your own coordinations across groups.",
                     "releasedAt": 1788895155000
                 }
             ]
@@ -829,7 +829,7 @@
                         "webhappSha256": "1fca718d91b72c8a4ff822976069ac97bbe052483f5e35d913c312ff065c5151",
                         "uiSha256": "5a4ea8c3c7f5ffb264db8ff7f37756403a9713c7a81e0d9cfa056ad30b440dcd"
                     },
-                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.3.x agents cannot see boards from any 0.2.x version, so groups should upgrade together. Use a board’s ⋯ menu → Export, or the About dialog’s Export All Documents, then Import Boards on the 0.3.x side. Also upgrades the Univer spreadsheet engine, and fixes Moss search and the board export dialog.",
+                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.3.x agents cannot see boards from any 0.2.x version, so groups should upgrade together. Use a board’s ⋯ menu → Export, or the About dialog’s Export All Documents, then Import Boards on the 0.3.x side.\n\n- The Univer spreadsheet engine is upgraded.\n- Fixes Moss search and the board export dialog.",
                     "releasedAt": 1788899432000
                 }
             ]
@@ -886,7 +886,7 @@
                         "webhappSha256": "7ecbad1f46ae6f9f4fb95a5bc3890d457c03ddd773fd86f33b48691354db2c26",
                         "uiSha256": "cb851db7d57cd1bed3323dbc0e2fb1123ada4ec7c0151d601a6c3d0e0942e284"
                     },
-                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.4.x agents cannot see deliberations from any 0.3.x version, so groups should upgrade together. Editing and deleting now work: the integrity zome previously rejected every entry update and delete, so the edit and delete buttons failed with a validation error.",
+                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.4.x agents cannot see deliberations from any 0.3.x version, so groups should upgrade together.\n\n- Editing and deleting now work. The integrity zome previously rejected every entry update and delete, so the edit and delete buttons failed with a validation error.",
                     "releasedAt": 1788900389000
                 }
             ]
@@ -1042,7 +1042,7 @@
                         "webhappSha256": "b4f5efa5e1807b64255b7b6e6a9bc501d90dc38bbc61c3819722544d7e58ceac",
                         "uiSha256": "0294de99fd8a00af46571b91b0c9d312e31c41ac3f65cfbbf0bd3a464f3e701a"
                     },
-                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 1.7.x agents cannot see files shared from any 1.4.x version, so groups should upgrade together, and files do not carry across — re-share anything the group still needs. This release also merges group and personal tags into one column and lets a personal tag go on any file including one shared by someone else, makes the file list sortable, puts every file action behind one menu, and renames Unshare to Archive.",
+                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 1.7.x agents cannot see files shared from any 1.4.x version, so groups should upgrade together. Files do not carry across, so share again anything the group still needs.\n\n- Group and personal tags are in one column, and a personal tag can go on any file, including one shared by someone else.\n- The file list is sortable.\n- Every file action is behind one menu.\n- Unshare is renamed to Archive.",
                     "releasedAt": 1788976457688
                 }
             ]
@@ -1091,7 +1091,7 @@
                         "webhappSha256": "135c1c92d5840bfe4673635576456fd02de9a8a2731ca6f6e4f4eefc9342c165",
                         "uiSha256": "91ee8abb302a86fba98571de4cbd523ca23a7ad8af8e437c4efe00eb16bb5783"
                     },
-                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 1.29.x agents cannot see conversations from any 1.28.x version, so groups should upgrade together, and conversations do not carry across by themselves — export channels in 1.28.x and import them into 1.29.0. This release also adds an image viewer with a title, close button and download, download buttons on attachments, replying and reacting from a channel's asset view, message lists that stay on the newest message without fighting the reader, far fewer network calls when opening a channel, peers and network health in the Settings menu, search results newest first, and a first-run question before the import options.",
+                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 1.29.x agents cannot see conversations from any 1.28.x version, so groups should upgrade together. Conversations do not carry across by themselves: export channels in 1.28.x and import them into 1.29.0. This release adds:\n\n- An image viewer with a title, close button and download, and download buttons on attachments.\n- Replying and reacting from a channel's asset view.\n- Message lists that stay on the newest message without fighting the reader.\n- Far fewer network calls when opening a channel.\n- Peers and network health in the Settings menu.\n- Search results newest first.\n- A first-run question before the import options.",
                     "releasedAt": 1789066148000
                 }
             ]
@@ -1126,7 +1126,7 @@
                         "webhappSha256": "7bda74549dd4e4fe2baff9d716937c33450d4d46eda7fb80ae9508fabca18d92",
                         "uiSha256": "3831f54c0280aff2f45ca48a2c9dc6e38529184131ecc044a2afca2dc0819610"
                     },
-                    "changelog": "Same network as 1.31.0, so it upgrades in place. The Stewarded switch is replaced by a choice of who shapes the structure: everyone, the group's stewards, the installer, or either of those two plus members you pick. Channels can now be renamed from their menu; in a stewarded instance only an author who is also a steward can rename.",
+                    "changelog": "- The Stewarded switch is replaced by a choice of who shapes the structure: everyone, the group's stewards, the installer, or either of those two plus members you pick.\n- Channels can be renamed from their menu; in a stewarded instance only an author who is also a steward can rename.",
                     "releasedAt": 1793737842000
                 }
             ]
@@ -1161,7 +1161,7 @@
                         "webhappSha256": "ba909c3964698b022269a2643cb0b238aa8226954d3d8c9a09c7218074e020f8",
                         "uiSha256": "0f558849bb04bc53336f8a46b5dfba1b49eb86178940cd2c6536ed2a2937f11f"
                     },
-                    "changelog": "Same network as 1.32.0, so it upgrades in place. Message times now follow your computer's time zone when your profile has none, as with a profile made in Moss, instead of showing UTC.",
+                    "changelog": "- Message times follow your computer's time zone when your profile has none, as with a profile made in Moss, instead of showing UTC.",
                     "releasedAt": 1796770159000
                 },
                 {
@@ -1172,7 +1172,7 @@
                         "webhappSha256": "fd14c611ac6d29f2879f1854ba5bf4d4e620a2612b316a929151afa73a8319cb",
                         "uiSha256": "1be5f49b73abff3b601ea9a5e8cfefc63fb1d743c02876a14a9b346adcd53a04"
                     },
-                    "changelog": "Same network as 1.32.0, so it upgrades in place. Moss search now finds Vines threads by name and messages by their text, and opening a result shows the thread at that message. Chat rows use a smaller avatar in narrow windows.",
+                    "changelog": "- Moss search finds Vines threads by name and messages by their text, and opening a result shows the thread at that message.\n- Chat rows use a smaller avatar in narrow windows.",
                     "releasedAt": 1796935966000
                 }
             ]
@@ -1250,7 +1250,7 @@
                         "webhappSha256": "3775aa186b5d02ffff1f3b920b249c62f7810eb29ccfafab32a4d186af1a7cbd",
                         "uiSha256": "7034e73ba23bd7cf98950505503c11205ed7f5a77440616c8700f245dc8edeb8"
                     },
-                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.5.x agents cannot see boards from any 0.4.x version, so groups should upgrade together. Use the About dialog's Export All Boards / Import Boards to carry boards across. Canvas upgraded to Excalidraw 0.18 and synchronization rebuilt: undo, deletions and style changes now propagate, concurrent edits to the same element merge instead of overwriting each other, and pencil strokes no longer flood the document.",
+                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 0.5.x agents cannot see boards from any 0.4.x version, so groups should upgrade together. Use the About dialog's Export All Boards / Import Boards to carry boards across.\n\n- The canvas is upgraded to Excalidraw 0.18.\n- Synchronization is rebuilt: undo, deletions and style changes propagate, and concurrent edits to the same element merge instead of overwriting each other.\n- Pencil strokes no longer flood the document.",
                     "releasedAt": 1789149387000
                 }
             ]
@@ -1300,7 +1300,7 @@
                         "webhappSha256": "49cd1e4eeb62c0ca2f5baa6960847c61cd2e35bc662c6851430b76f6de703302",
                         "uiSha256": "7140b7a82b717fe53e98b042fe8609977bf090ee462169cb942ad1ac5c878098"
                     },
-                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 13.0.x agents cannot see projects from any 12.x version, so groups should upgrade together, and projects do not carry across by themselves -- export projects in 12.x and import them into 13.0. This release also keeps edits and presence live between teammates without a reload, makes entry points reliable to set and clear while editing a card, lets you edit and delete your own comments, keeps the newest comment in view, and makes \"Switch to\" in a card's asset view open that card in Acorn.",
+                    "changelog": "First release of the Holochain 0.7 line, for Moss 0.16. New network: 13.0.x agents cannot see projects from any 12.x version, so groups should upgrade together. Projects do not carry across by themselves: export projects in 12.x and import them into 13.0.\n\n- Edits and presence stay live between teammates without a reload.\n- Entry points are reliable to set and clear while editing a card.\n- You can edit and delete your own comments.\n- The newest comment stays in view.\n- \"Switch to\" in a card's asset view opens that card in Acorn.",
                     "releasedAt": 1789160648000
                 }
             ]
