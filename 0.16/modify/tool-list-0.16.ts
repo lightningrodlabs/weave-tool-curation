@@ -270,6 +270,18 @@ export default defineDevCollectiveToolList({
           changelog: "Update to Presence 0.17.4. You can share a portion of the screen, chosen in the picker before the share starts (in a Moss that has the area picker). Video over signals now has a rate per participant: a participant on a slow link gets fewer frames and no longer lowers the frame rate for the others, and a paused video keeps its last frame. A peer that turns its camera off no longer causes the connection to be rebuilt, and a stalled signal connection no longer closes working WebRTC links. Connection details show the TURN relay per pair. Same network as 0.17.3.",
           releasedAt: 1796931889000,
         },
+        {
+          version: "0.17.5",
+          url: "https://github.com/lightningrodlabs/presence/releases/download/v0.17.5/presence.webhapp",
+          hashes: {
+            happSha256:
+              "c743e150f26cd432cf8fcda57444a0f87a1d7c7bfc289b87f2869055fcfbd6c7",
+            webhappSha256: "7a5c05669b475caa4ca3fe82ce4fa105c1ed6f7291c17320a41b056b9d266050",
+            uiSha256: "db1ace3e6391ddd8b95789fdf25eff40fbb653dc8846c09c3270611e03642cae",
+          },
+          changelog: "Update to Presence 0.17.5. You can search your transcripts: the transcripts dialog has a search field, and transcripts appear in the Moss search bar with the date of each match (they cover the transcripts recorded on this device). Share tiles have a header strip, and you can hide a share on your own screen. You can mute a participant for yourself. Tiles, the toolbar and the panel button fit narrow and tall windows better. A double click on a tile no longer leaves it large and unclickable. In a room with members who are not in the call, updates no longer wait for members who cannot be reached. Same network as 0.17.4.",
+          releasedAt: 1797266560000,
+        },
       ],
     },
     {
