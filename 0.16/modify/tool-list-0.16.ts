@@ -513,6 +513,18 @@ export default defineDevCollectiveToolList({
           changelog: "Moss search finds the text of notes. Same network as 0.9.1, so it updates in place.\n\n- Moss search: a result shows the note and the lines where the text matched. Opening a match opens the note with that match selected. This needs a Moss with the new search (Weave API 0.7.0-rc.6); an earlier Moss also finds notes by their text but shows only the note's name.\n- Updated to the latest Weave API and syn.",
           releasedAt: 1796916487256,
         },
+        {
+          version: "0.9.3",
+          url: "https://github.com/lightningrodlabs/notebooks/releases/download/v0.9.3/notebooks.webhapp",
+          hashes: {
+            happSha256:
+              "e54b938fe0c5778770d6ee1e43b39c5ce20c5e981f12564bcba710f1ac9d9825",
+            webhappSha256: "1d12abb20fdcc7c0d39cc4c8015791731f85d64b8d1da67328b762628f2ddc11",
+            uiSha256: "7e53a28c26a95415f2d06ab7558965c886eb3f041818ada9528d43b34bca96b7",
+          },
+          changelog: "Moss search can sort notes by time. Same network as 0.9.2, so it updates in place.\n\n- Moss search: each result now says when the note last changed, so Moss can list it by time among the results of other Tools. This needs a Moss with Weave API 0.7.0-rc.7 or later.\n- Results from Notebooks are in order of time, with the most recently changed note first. Before, notes with a match in the title came first.\n- Updated to the latest Weave API.",
+          releasedAt: 1797265880000,
+        },
       ],
     },
     {
