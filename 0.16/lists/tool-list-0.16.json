@@ -396,6 +396,33 @@
             ]
         },
         {
+            "id": "whatsnext",
+            "versionBranch": "0.1.x",
+            "title": "WhatsNext",
+            "subtitle": "Decide together what to do next",
+            "description": "## Overview\n\nWhatsNext helps a small group decide what to do next. Each person scores a short list of items alone, from several points of view called frames, before they see the scores of anyone else. The tool then shows where the group agrees and where it does not, so the discussion goes to the disagreements, and people can score again. It is made for groups of 5 to 50 people and lists of 5 to 20 items.\n\n## Features\n\n- Five stages with a progress bar: collect, score, reveal, re-score and final\n- Scores from 1 to 5 with a reason, hidden from others until a steward reveals them\n- A grid that marks each item and frame as aligned, mixed or split, with every score and reason one click away\n- Importance sliders for the frames, and a ranked list by the weights of the group, your own weights, or a what-if\n- Templates that set up the frames for features by user type, pain points and content\n- A prioritization can be added to the Moss pocket, and Moss search finds prioritizations and their items\n- An About dialog that gives the research behind each design choice\n\n## Status\n\nExperimental. This is an early release and the DNA may change. Scores are public entries on the network: the tool hides them until the reveal, but does not encrypt them.",
+            "icon": "https://github.com/lightningrodlabs/whatsnext/blob/main/ui/icon.png?raw=true",
+            "tags": [
+                "prioritization",
+                "decision making",
+                "planning",
+                "experimental"
+            ],
+            "versions": [
+                {
+                    "version": "0.1.0",
+                    "url": "https://github.com/lightningrodlabs/whatsnext/releases/download/v0.1.0/whatsnext.webhapp",
+                    "hashes": {
+                        "happSha256": "c3120a297224c304910be5d3ced0c58c165e950d2b56df0031ad48a6c9e3f001",
+                        "webhappSha256": "a91eefbc02d7ca59fb70221e09118990ede32bc1efb29a7751bcc5a0475aa702",
+                        "uiSha256": "69f33ed3a051390fd8cb273d73b04482bf1b137700ae7baef8a09b5cf2f8cfcc"
+                    },
+                    "changelog": "First release. Experimental: for Holochain 0.7.1 and Moss 0.16.",
+                    "releasedAt": 1797380634000
+                }
+            ]
+        },
+        {
             "id": "notebooks",
             "versionBranch": "0.7.x",
             "title": "Notebooks",

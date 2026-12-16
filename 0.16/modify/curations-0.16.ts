@@ -41,6 +41,13 @@ const curations = defineCurationLists({
         {
           toolListUrl:
             "https://lightningrodlabs.org/weave-tool-curation/0.16/tool-list-0.16.json",
+          toolId: "whatsnext",
+          versionBranch: "0.1.x",
+          tags: ["prioritization", "decision making", "planning", "experimental"],
+        },
+        {
+          toolListUrl:
+            "https://lightningrodlabs.org/weave-tool-curation/0.16/tool-list-0.16.json",
           toolId: "notebooks",
           versionBranch: "0.9.x",
           tags: ["markdown", "real-time editor"],
