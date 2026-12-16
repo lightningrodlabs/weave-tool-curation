@@ -246,6 +246,17 @@
                     },
                     "changelog": "- You can search your transcripts. The transcripts dialog has a search field, and transcripts appear in the Moss search bar with the date of each match. Search covers the transcripts recorded on this device.\n- Share tiles have a header strip, and you can hide a share on your own screen.\n- You can mute a participant for yourself.\n- Tiles, the toolbar and the panel button fit narrow and tall windows better.\n- A double click on a tile no longer leaves it large and unclickable.\n- In a room with members who are not in the call, updates no longer wait for members who cannot be reached.",
                     "releasedAt": 1797266560000
+                },
+                {
+                    "version": "0.17.6",
+                    "url": "https://github.com/lightningrodlabs/presence/releases/download/v0.17.6/presence.webhapp",
+                    "hashes": {
+                        "happSha256": "c743e150f26cd432cf8fcda57444a0f87a1d7c7bfc289b87f2869055fcfbd6c7",
+                        "webhappSha256": "bddfc516169ff7503ceef8217c426278798b4e2770fa6c36f18c12e3152c6cb9",
+                        "uiSha256": "d43f141106d310c8f1c7500f2c2b49566ae6c59b9965e5c6f1a8ccb23ed6430b"
+                    },
+                    "changelog": "A participant on 0.17.5, or in Moss with the Hearth off, does not see Hearth messages.\n\n- Each room has a chat side panel, the Hearth: text, images, files on request, mentions and dictation. History stays on each device, for 1 to 30 days. In Moss the Hearth is off by default; turn it on in the call settings (gear) menu.\n- You can stop receiving camera video for yourself, and senders stop sending it to you.\n- Blocking works both ways: a blocked participant's voice, video and connection requests are dropped, and your screen share to them stops.\n- A camera that another app holds now fails after 5 seconds with a message, instead of showing a black tile.\n- The online-agents row in the lobby no longer flashes when you leave a room.",
+                    "releasedAt": 1797431872000
                 }
             ]
         },
