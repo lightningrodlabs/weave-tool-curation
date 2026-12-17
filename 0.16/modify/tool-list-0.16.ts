@@ -520,7 +520,7 @@ export default defineDevCollectiveToolList({
       versionBranch: "0.9.x",
       title: "Notebooks",
       subtitle: "Collaborative MarkDown editor",
-      description: "## Overview\n\nNotebooks is a real-time collaborative Markdown editor with built-in versioning. Multiple participants can edit the same document together with live cursors and choose between raw Markdown or a rich text view.\n\n## Features\n\n- Real-time multi-user editing with live participant cursors\n- Markdown and rich text editing modes\n- Tags on notes, and a tag filter on the list\n- Comments on any span of text, with replies, resolution, @-mentions and assignment\n- Suggesting mode: edits become suggestions that anyone can accept or reject\n- Moss notifications when you are mentioned or assigned\n- Search across all notes, within a note and from Moss's search, jumping to each hit\n- Performant with thousands of notes\n- Import of Markdown files, from a zip, a folder or single files (a HackMD export, for example)\n- Export and import of all notes, with their tags and comments\n- Rich text image support\n- Adjustable Markdown editor width\n- Undo/redo and tab key support in rich text\n- Participant online/offline indicators\n- Built-in version control of documents",
+      description: "## Overview\n\nNotebooks is a real-time collaborative Markdown editor with built-in versioning. Multiple participants can edit the same document together with live cursors and choose between raw Markdown or a rich text view.\n\n## Features\n\n- Real-time multi-user editing with live participant cursors\n- Markdown and rich text editing modes\n- Mermaid diagrams in Markdown notes\n- Light and dark display that follows the Moss theme\n- Tags on notes, and a tag filter on the list\n- Comments on any span of text, with replies, resolution, @-mentions and assignment\n- Suggesting mode: edits become suggestions that anyone can accept or reject\n- Moss notifications when you are mentioned or assigned\n- Search across all notes, within a note and from Moss's search, jumping to each hit\n- Performant with thousands of notes\n- Import of Markdown files, from a zip, a folder or single files (a HackMD export, for example)\n- Export and import of all notes, with their tags and comments\n- Rich text image support\n- Adjustable Markdown editor width\n- Undo/redo and tab key support in rich text\n- Participant online/offline indicators\n- Built-in version control of documents",
       icon: "https://github.com/lightningrodlabs/notebooks/releases/download/v0.6.0/notebooks_logo.png",
       tags: ["markdown", "real-time editor"],
       versions: [
@@ -571,6 +571,18 @@ export default defineDevCollectiveToolList({
           },
           changelog: "Moss search can sort notes by time.\n\n- Moss search: each result now says when the note last changed, so Moss can list it by time among the results of other Tools. This needs a Moss with Weave API 0.7.0-rc.7 or later.\n- Results from Notebooks are in order of time, with the most recently changed note first. Before, notes with a match in the title came first.\n- Updated to the latest Weave API.",
           releasedAt: 1797265880000,
+        },
+        {
+          version: "0.9.4",
+          url: "https://github.com/lightningrodlabs/notebooks/releases/download/v0.9.4/notebooks.webhapp",
+          hashes: {
+            happSha256:
+              "e54b938fe0c5778770d6ee1e43b39c5ce20c5e981f12564bcba710f1ac9d9825",
+            webhappSha256: "375a2bd64fd0c83be2a795c3a9390679abb291248eabf9bd028db0186bf8a1bf",
+            uiSha256: "081cb6f5de30a5513d89880e9997eb1a4176cd6581817d30da082f0307184103",
+          },
+          changelog: "Notebooks follows the Moss theme and draws Mermaid diagrams.\n\n- Theme: light or dark, with the colors of your Moss theme.\n- Diagrams: a `mermaid` code block in a Markdown note shows as a diagram in the preview. The rich text editor and earlier versions show it as code.\n- Archived notes open from the list to read only, without joining the note's live session. Each has an Unarchive button.\n- The bar at the bottom is gone, so an open note has the full height. Create Note, About and Settings are at the top of the list.\n- Tables in the preview have borders and a shaded header.\n- Comments and suggestions made in the split view now go to the text you selected. Before, they could go to a different section.\n- Opening the first comment no longer scrolls its card out of view, and the rich text editor has one scroll bar.",
+          releasedAt: 1797534464000,
         },
       ],
     },
