@@ -470,6 +470,29 @@ export default defineDevCollectiveToolList({
       ],
     },
     {
+      id: "tempo",
+      versionBranch: "0.1.x",
+      title: "Tempo",
+      subtitle: "A shared calendar for your group",
+      description: "## Overview\n\nTempo is a shared calendar for a Moss group. People put events on it, invite others and answer yes, maybe or no. Each group has its own calendar, and the cross-group view shows the calendars of all your groups in one place.\n\n## Features\n\n- Day, week and month views, where you drag an event to move it or resize it\n- Repeating events that keep their time in their own time zone across daylight saving changes, with a change to one occurrence, the following ones or all\n- Invitations answered with yes, maybe or no, and Moss notifications when you are scheduled and before an event starts\n- A rule for who can change an event: anyone, the invited people or only its creator\n- Blocked time, and a find-a-time view that shows when the invited people are busy\n- Tags, each colored by you\n- A cross-group view with a filter by group and by person\n- Import and export of .ics files\n- Events and weeks can be added to the Moss pocket and attached to other assets, and Moss search finds events\n\n## Status\n\nExperimental. This is an early release and the DNA may change. Events are public entries on the network of the group.",
+      icon: "https://github.com/lightningrodlabs/tempo/blob/main/ui/icon.png?raw=true",
+      tags: ["calendar", "scheduling", "events", "experimental"],
+      versions: [
+        {
+          version: "0.1.0",
+          url: "https://github.com/lightningrodlabs/tempo/releases/download/v0.1.0/tempo.webhapp",
+          hashes: {
+            happSha256:
+              "fafa6171b25ac795ac7f65c9eb6b2d8c56191ef5049f728927a31ea72f3838ba",
+            webhappSha256: "e23fb5bf7e2b5c990445f40702050329d0e403a38c9f68e278facdeacfe19682",
+            uiSha256: "c855e56c19f7a813739011f894dd8ce6ae7e454aceb1d39f8b78ab1bf1469172",
+          },
+          changelog: "First release. Experimental: for Holochain 0.7.1 and Moss 0.16.",
+          releasedAt: 1797965924000,
+        },
+      ],
+    },
+    {
       id: "notebooks",
       versionBranch: "0.7.x",
       title: "Notebooks",
