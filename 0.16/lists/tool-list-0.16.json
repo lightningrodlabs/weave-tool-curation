@@ -791,6 +791,17 @@
                     },
                     "changelog": "TalkingStickies on Holochain 0.7.1, for Moss 0.16.0-rc.1 and later. New network: 0.17.x agents cannot see boards or stickies from 0.16.x or earlier, so groups should upgrade together. Use the board menu’s Export and the About dialog’s Import to carry boards across.",
                     "releasedAt": 1792178178000
+                },
+                {
+                    "version": "0.17.1",
+                    "url": "https://github.com/holochain-apps/talking-stickies/releases/download/v0.17.1/talking-stickies.webhapp",
+                    "hashes": {
+                        "happSha256": "3aa4e7a3cbc8ffc2ca2cac436fe6f168e283632295354cc3a3689fddaa9ab529",
+                        "webhappSha256": "6c3a64a6a4b603413a34e402b43bdcd04b6e5172e1b028e85e7289d41055701c",
+                        "uiSha256": "6bc8ae8d66fe1a5c1dfb72268031e058d730f76e749d533b643d5c0f2b5f3e9e"
+                    },
+                    "changelog": "- Moss search finds board names, board descriptions, sticky groups and stickies, with the most recently changed results first.\n- Links on boards and stickies use the Moss asset strip: add, open and remove assets in place, with undo. Sticky faces show asset chips in place of full previews.\n- The add-to-pocket button uses the standard Moss icon.\n- The toolbar logo button opens the About dialog. The bug report button is now in that dialog.\n- No extra page scroll bar when a board is open.",
+                    "releasedAt": 1798292214000
                 }
             ]
         },
