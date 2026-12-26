@@ -665,7 +665,7 @@
             "versionBranch": "0.19.x",
             "title": "KanDo",
             "subtitle": "Real-time KanBan boards",
-            "description": "## Overview\n\nKanDo is a real-time collaborative KanBan board for lightweight project tracking. Everyone in the group sees and edits the same board live, with rich card details for organizing work.\n\n## Features\n\n- Real-time multi-user board editing\n- Cards with comments, labels, categories, and checklists\n- Markdown support in card descriptions and comments\n- Filter cards by assigned member\n- Archived column toggle\n- Add checklist items directly from the new-card dialog\n- Unified profiles across Weave groups\n- Android-compatible build",
+            "description": "## Overview\n\nKanDo is a real-time collaborative KanBan board for lightweight project tracking. Everyone in the group sees and edits the same board live, with rich card details for organizing work.\n\n## Features\n\n- Real-time multi-user board editing\n- My focus: your Active and Next cards from every group in one list, to choose what to work on\n- Column statuses: Backlog, Next, Active and Done\n- Notification presets, from only what needs you to everything\n- Follows the Moss theme, light and dark\n- Cards with comments, labels, categories, and checklists\n- Markdown support in card descriptions and comments\n- Filter cards by assigned member\n- Archived column toggle\n- Add checklist items directly from the new-card dialog\n- Unified profiles across Weave groups\n- Android-compatible build",
             "icon": "https://theweave.social/images/kando_icon.png",
             "tags": [
                 "kanban",
@@ -715,6 +715,17 @@
                     },
                     "changelog": "- KanDo now tells Moss search when each board, card and column last changed, so Moss can list the most recent results first.",
                     "releasedAt": 1797265943000
+                },
+                {
+                    "version": "0.19.4",
+                    "url": "https://github.com/holochain-apps/kando/releases/download/v0.19.4/kando.webhapp",
+                    "hashes": {
+                        "happSha256": "f35797b1f5e5e3f37bcb90e338af57a52ffec41e3f5e79830f67a3c84b0491d6",
+                        "webhappSha256": "8223f83d2be34d366f18197cd6cef352474bf695f54936e18f23e0acd33146c2",
+                        "uiSha256": "55f0e5214b179f311f1d697c4eca48aead4ce6ce6562c5c117874e6ba2eac7c4"
+                    },
+                    "changelog": "- My focus, a new cross-group view, lists the cards assigned to you, or made by you and assigned to no one, from the Active and Next columns of every group. Filter it by group and board, and Moss marks the groups it shows.\n- Each column has a status: Backlog, Next, Active or Done. New columns get one from their position, and Edit Board changes it.\n- Quieter notifications. Choose a preset (Only what needs me, My cards, Everything or Off) or set custom levels per event, for your cards and for other cards. Only a move into an Active column alerts by default. Mute a board, or limit it to your cards, from its menu.\n- KanDo follows the Moss theme, light and dark.\n- The footer buttons are now in the header.\n- Attachments and the pocket button use the Moss asset strip and pocket elements.",
+                    "releasedAt": 1798254418000
                 }
             ]
         },
