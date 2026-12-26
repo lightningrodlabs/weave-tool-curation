@@ -438,7 +438,7 @@
             "versionBranch": "0.1.x",
             "title": "Tempo",
             "subtitle": "A shared calendar for your group",
-            "description": "## Overview\n\nTempo is a shared calendar for a Moss group. People put events on it, invite others and answer yes, maybe or no. Each group has its own calendar, and the cross-group view shows the calendars of all your groups in one place.\n\n## Features\n\n- Day, week and month views, where you drag an event to move it or resize it\n- Repeating events that keep their time in their own time zone across daylight saving changes, with a change to one occurrence, the following ones or all\n- Invitations answered with yes, maybe or no, and Moss notifications when you are scheduled and before an event starts\n- A rule for who can change an event: anyone, the invited people or only its creator\n- Blocked time, and a find-a-time view that shows when the invited people are busy\n- Tags, each colored by you\n- A cross-group view with a filter by group and by person\n- Import and export of .ics files\n- Events and weeks can be added to the Moss pocket and attached to other assets, and Moss search finds events\n\n## Status\n\nExperimental. This is an early release and the DNA may change. Events are public entries on the network of the group.",
+            "description": "## Overview\n\nTempo is a shared calendar for a Moss group. People put events on it, invite others and answer yes, maybe or no. Each group has its own calendar, and the cross-group view shows the calendars of all your groups in one place.\n\n## Features\n\n- Day, week and month views, where you drag an event to move it or resize it\n- Repeating events that keep their time in their own time zone across daylight saving changes, with a change to one occurrence, the following ones or all\n- Invitations answered with yes, maybe or no, and Moss notifications when you are scheduled and before an event starts\n- A rule for who can change an event: anyone, the invited people or only its creator\n- Blocked time, and a find-a-time view that shows when the invited people are busy\n- Tags, each colored by you\n- A cross-group view with a filter by group and by person\n- Import and export of .ics files\n- Events and weeks can be added to the Moss pocket and attached to other assets, and Moss search finds events\n- Assets attached to the calendar of a group, for everyone in it\n- Light and dark display that follows the Moss theme\n\n## Status\n\nExperimental. This is an early release and the DNA may change. Events are public entries on the network of the group.",
             "icon": "https://github.com/lightningrodlabs/tempo/blob/main/ui/icon.png?raw=true",
             "tags": [
                 "calendar",
@@ -457,6 +457,17 @@
                     },
                     "changelog": "First release. Experimental: for Holochain 0.7.1 and Moss 0.16.",
                     "releasedAt": 1797965924000
+                },
+                {
+                    "version": "0.1.1",
+                    "url": "https://github.com/lightningrodlabs/tempo/releases/download/v0.1.1/tempo.webhapp",
+                    "hashes": {
+                        "happSha256": "fafa6171b25ac795ac7f65c9eb6b2d8c56191ef5049f728927a31ea72f3838ba",
+                        "webhappSha256": "5176760c22e97c100c4fee2555e19336af2fc7a3fc9b564ed684b8ae8fc5d840",
+                        "uiSha256": "653923852eee53d3f9ee14962a69dcd102c948f4f70210a4e04dd982cc71e98b"
+                    },
+                    "changelog": "Tempo follows the Moss theme, and a calendar can hold assets.\n\n- Theme: light or dark, with the colors of your Moss theme.\n- Assets on the calendar: a strip next to the pocket button holds assets for the whole group. Anyone in the group can add or remove them. In the cross-group view, the strip shows the assets of your home group.\n- The filter button is now at the right edge of the toolbar.",
+                    "releasedAt": 1798085029000
                 }
             ]
         },
