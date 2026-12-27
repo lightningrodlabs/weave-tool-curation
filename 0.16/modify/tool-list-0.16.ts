@@ -1204,7 +1204,7 @@ export default defineDevCollectiveToolList({
       versionBranch: "1.32.x",
       title: "Vines",
       subtitle: "Group conversations and DMs",
-      description: "## Overview\n\nVines is a flexible, channel-based chat and direct-messaging tool for groups. It offers a familiar Discord/Slack-style conversation experience reimagined for peer-to-peer use, with rich asset-aware messaging.\n\n## Features\n\n- Group channels and direct messages\n- Threaded replies and emoji reactions\n- File uploads and Weave Asset attachments, in channels and DMs\n- Voice messages and editable messages in DMs\n- Stewarded instances, where only stewards shape categories and channels\n- Channels dragged between categories and reordered\n- Discord import for migrating existing conversations\n- Channel moderation and deletion by moderators\n- Multi-language localizations (de, es, fr, it, ja, nl, pt, tr)\n- Peer online status and message delivery indicators\n- Network health panel and import/export summaries",
+      description: "## Overview\n\nVines is a flexible, channel-based chat and direct-messaging tool for groups. It offers a familiar Discord/Slack-style conversation experience reimagined for peer-to-peer use, with rich asset-aware messaging.\n\n## Features\n\n- Group channels and direct messages\n- Unified view: direct messages and unread channels of all your groups in one place\n- Follows the Moss theme, light and dark\n- Threaded replies and emoji reactions\n- File uploads and Weave Asset attachments, in channels and DMs\n- Voice messages and editable messages in DMs\n- Stewarded instances, where only stewards shape categories and channels\n- Channels dragged between categories and reordered\n- Discord import for migrating existing conversations\n- Channel moderation and deletion by moderators\n- Multi-language localizations (de, es, fr, it, ja, nl, pt, tr)\n- Peer online status and message delivery indicators\n- Network health panel and import/export summaries",
       icon: "https://github.com/lightningrodlabs/vines/releases/download/v1.31.0/icon.png",
       tags: ["chat"],
       versions: [
@@ -1243,6 +1243,18 @@ export default defineDevCollectiveToolList({
           },
           changelog: "- Moss search finds Vines threads by name and messages by their text, and opening a result shows the thread at that message.\n- Chat rows use a smaller avatar in narrow windows.",
           releasedAt: 1796935966000,
+        },
+        {
+          version: "1.32.3",
+          url: "https://github.com/lightningrodlabs/vines/releases/download/v1.32.3/vines-we_applet.webhapp",
+          hashes: {
+            happSha256:
+              "107dd61922bab75485c5b0d50e9265225da6305f1ccb0d7ed768e4b894a6430b",
+            webhappSha256: "d1ccd2101187e826475228d27bd64d1761c6fb8e969fc31e2fdec3d98bf48048",
+            uiSha256: "cff684ba05d3ce9e7057a71874e8bde71b0337aeb3fd13e10e9de088188106fa",
+          },
+          changelog: "- The unified view brings the messages of all your groups together: one row and one conversation per person, and the unread channels of every group. The button at the top right opens it.\n- In the unified view, the message box names the group you write to. In a channel, it opens only after you choose \"Reply in\" that group.\n- Vines follows the Moss theme, light and dark.\n- Messages that arrived while you were offline now show up by themselves, and stay unread until you read them.\n- Search finds messages in channels you have not opened yet, and Moss search lists the most recent results first.\n- In the Peers list, Hide is a separate button, works for one group at a time and can be undone. People hidden before this version are shown again.\n- All eight translations are complete, and a language change no longer needs a reload.\n- Assets and the pocket button use the Moss icons.",
+          releasedAt: 1798339277000,
         },
       ],
     },
